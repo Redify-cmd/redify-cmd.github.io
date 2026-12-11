@@ -22,7 +22,7 @@ window.PORTFOLIO = {
       contactButton: 'Contact', contactMe: 'Contact me', resume: 'Download Resume',
       counts: '{p} Projects · {s} Skills', countsSkillsOnly: '{s} Skills',
       pinned: 'Pinned', demo: 'Demo', code: 'Code', details: 'Details',
-      searchPlaceholder: 'Search projects', emptySearch: 'No matching example projects.',
+      searchPlaceholder: 'Search projects', emptySearch: 'No matching projects.',
       latestUpdates: 'Latest updates', updateWord: 'Update', topSkills: 'Top skills', findMeOn: 'Find me on',
       copy: 'Copy', copied: 'Copied', wechatQr: 'WeChat QR code',
       coverPlaceholder: 'COVER PLACEHOLDER', avatarPlaceholder: 'AVATAR', imagePlaceholder: 'PROJECT IMAGE PLACEHOLDER',
@@ -35,7 +35,7 @@ window.PORTFOLIO = {
       contactButton: 'ติดต่อ', contactMe: 'ติดต่อฉัน', resume: 'ดาวน์โหลดเรซูเม่',
       counts: '{p} ผลงาน · {s} ทักษะ', countsSkillsOnly: '{s} ทักษะ',
       pinned: 'ปักหมุด', demo: 'ทดลองใช้', code: 'โค้ด', details: 'รายละเอียด',
-      searchPlaceholder: 'ค้นหาผลงาน', emptySearch: 'ไม่พบผลงานตัวอย่างที่ตรงกัน',
+      searchPlaceholder: 'ค้นหาผลงาน', emptySearch: 'ไม่พบผลงานที่ตรงกัน',
       latestUpdates: 'อัปเดตล่าสุด', updateWord: 'อัปเดต', topSkills: 'ทักษะเด่น', findMeOn: 'ติดตามฉันได้ที่',
       copy: 'คัดลอก', copied: 'คัดลอกแล้ว', wechatQr: 'คิวอาร์โค้ด WeChat',
       coverPlaceholder: 'ภาพปกตัวอย่าง', avatarPlaceholder: 'รูปโปรไฟล์', imagePlaceholder: 'ภาพผลงานตัวอย่าง',
@@ -48,7 +48,7 @@ window.PORTFOLIO = {
       contactButton: '联系', contactMe: '联系我', resume: '下载简历',
       counts: '{p} 个项目 · {s} 项技能', countsSkillsOnly: '{s} 项技能',
       pinned: '置顶', demo: '演示', code: '代码', details: '详情',
-      searchPlaceholder: '搜索项目', emptySearch: '没有匹配的示例项目。',
+      searchPlaceholder: '搜索项目', emptySearch: '没有匹配的项目。',
       latestUpdates: '最新动态', updateWord: '动态', topSkills: '主要技能', findMeOn: '在这里找到我',
       copy: '复制', copied: '已复制', wechatQr: '微信二维码',
       coverPlaceholder: '封面占位图', avatarPlaceholder: '头像', imagePlaceholder: '项目图片占位',
@@ -114,14 +114,28 @@ window.PORTFOLIO = {
   // A project with an empty title is hidden. With no projects, the Projects tab is hidden too.
   projects: [
     {
-      title: { en: '', th: '', zh: '' },  // Project name, e.g. { en: 'CCT Mate mini program' }
-      text: { en: '', th: '', zh: '' },   // Short description
-      date: { en: '', th: '', zh: '' },   // When you made it, e.g. { en: 'Dec 2026' }
-      image: '',                        // Screenshot, e.g. 'images/project1.png' (empty = grey box)
-      pinned: true,                     // true = show "Pinned" above this card
+      title: { en: 'CCT Mate: campus life guide for international students', th: 'CCT Mate คู่มือชีวิตในรั้วมหาวิทยาลัยสำหรับนักศึกษาต่างชาติ', zh: 'CCT Mate：国际学生校园生活助手小程序' },
+      text: {
+        en: 'A WeChat Mini Program that helps international students who cannot read Chinese with daily campus life: step-by-step photo guides (canteen and Alipay, food delivery, parcels, DiDi, laundry, bank account, health insurance), a campus map with 36 places, Chinese phrases with pinyin, and emergency numbers. Works in 6 languages. Built with WeChat Mini Program (WXML, WXSS, JavaScript), WeChat DevTools, Git/GitHub and Claude. I am the project lead and developer in a team of 3.',
+        th: 'มินิโปรแกรมบน WeChat ที่ช่วยให้นักศึกษาต่างชาติที่อ่านภาษาจีนไม่ออกใช้ชีวิตในมหาวิทยาลัยได้สะดวกขึ้น มีคู่มือแบบภาพทีละขั้นตอน (สั่งอาหารโรงอาหารและจ่ายผ่าน Alipay, สั่งอาหารเดลิเวอรี, รับพัสดุ, เรียก DiDi, ซักผ้า, เปิดบัญชีธนาคาร, ประกันสุขภาพ) แผนที่มหาวิทยาลัย 36 จุด วลีภาษาจีนพร้อมพินอิน และเบอร์ฉุกเฉิน รองรับ 6 ภาษา สร้างด้วย WeChat Mini Program (WXML, WXSS, JavaScript), WeChat DevTools, Git/GitHub และ Claude รับบทหัวหน้าโปรเจกต์และนักพัฒนาในทีม 3 คน',
+        zh: '微信小程序，帮助看不懂中文的国际学生解决校园日常生活问题：图文分步指南（食堂点餐与支付宝付款、外卖、取快递、滴滴打车、洗衣、开银行账户、医疗保险）、含 36 个地点的校园地图、带拼音的中文常用语和紧急电话。支持 6 种语言。使用微信小程序（WXML、WXSS、JavaScript）、微信开发者工具、Git/GitHub 和 Claude 开发。我是 3 人团队的项目负责人兼开发者。',
+      },
+      date: { en: 'In development · private repo', th: 'อยู่ระหว่างพัฒนา · โค้ดไม่เปิดสาธารณะ', zh: '开发中 · 代码未公开' },
+      image: 'images/cct-mate-1.png',
+      pinned: true,
       demo: '',                         // Link to try it ('' = hide the Demo link)
-      code: '',                         // Link to the code ('' = hide the Code link)
+      code: '',                         // Private repo, so no link ('' = hide the Code link)
       details: '',                      // Link to more details ('' = hide the Details link)
+    },
+    {
+      title: { en: '', th: '', zh: '' },  // Empty template: copy this block to add another project
+      text: { en: '', th: '', zh: '' },
+      date: { en: '', th: '', zh: '' },
+      image: '',
+      pinned: false,
+      demo: '',
+      code: '',
+      details: '',
     },
   ],
   // ---------- Work, internships, school. Copy one { ... }, block to add another ----------

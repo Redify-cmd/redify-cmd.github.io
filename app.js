@@ -176,7 +176,9 @@
     meta.hidden = !meta.innerHTML;
 
     // Counts are worked out automatically
-    $('#counts').innerHTML = esc(hasProjects ? ui('counts') : ui('countsSkillsOnly'))
+    var countsText = hasProjects ? ui('counts') : ui('countsSkillsOnly');
+    if (lang === 'en' && projects.length === 1) countsText = countsText.replace('Projects', 'Project');
+    $('#counts').innerHTML = esc(countsText)
       .replace('{p}', '<strong>' + projects.length + '</strong>')
       .replace('{s}', '<strong>' + P.skills.length + '</strong>');
 
