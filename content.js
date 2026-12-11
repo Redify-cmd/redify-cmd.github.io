@@ -12,6 +12,7 @@
    ========================================================= */
 window.PORTFOLIO = {
   defaultLang: 'en',                    // Language shown first: 'en', 'th' or 'zh'
+  languages: ['en', 'zh'],               // Languages in the dropdown. Add 'th' to bring Thai back (its text stays below).
 
   // ---------- Words used by the page itself (menus, buttons, headings) ----------
   // {p} and {s} are replaced by the number of projects and skills.
@@ -19,7 +20,7 @@ window.PORTFOLIO = {
     en: {
       pageTitle: 'Portfolio', subtitle: 'Software Engineer',
       home: 'Home', projects: 'Projects', skills: 'Skills', experience: 'Experience', contact: 'Contact',
-      contactButton: 'Contact', contactMe: 'Contact me', resume: 'Download Resume',
+      contactMe: 'Contact me', resume: 'Download Resume',
       counts: '{p} Projects · {s} Skills', countsSkillsOnly: '{s} Skills',
       pinned: 'Pinned', demo: 'Demo', code: 'Code', details: 'Details',
       searchPlaceholder: 'Search projects', emptySearch: 'No matching projects.',
@@ -32,7 +33,7 @@ window.PORTFOLIO = {
     th: {
       pageTitle: 'พอร์ตโฟลิโอ', subtitle: 'Software Engineer',
       home: 'หน้าแรก', projects: 'ผลงาน', skills: 'ทักษะ', experience: 'ประสบการณ์', contact: 'ติดต่อ',
-      contactButton: 'ติดต่อ', contactMe: 'ติดต่อฉัน', resume: 'ดาวน์โหลดเรซูเม่',
+      contactMe: 'ติดต่อฉัน', resume: 'ดาวน์โหลดเรซูเม่',
       counts: '{p} ผลงาน · {s} ทักษะ', countsSkillsOnly: '{s} ทักษะ',
       pinned: 'ปักหมุด', demo: 'ทดลองใช้', code: 'โค้ด', details: 'รายละเอียด',
       searchPlaceholder: 'ค้นหาผลงาน', emptySearch: 'ไม่พบผลงานที่ตรงกัน',
@@ -45,7 +46,7 @@ window.PORTFOLIO = {
     zh: {
       pageTitle: '作品集', subtitle: '软件工程师',
       home: '首页', projects: '项目', skills: '技能', experience: '经历', contact: '联系',
-      contactButton: '联系', contactMe: '联系我', resume: '下载简历',
+      contactMe: '联系我', resume: '下载简历',
       counts: '{p} 个项目 · {s} 项技能', countsSkillsOnly: '{s} 项技能',
       pinned: '置顶', demo: '演示', code: '代码', details: '详情',
       searchPlaceholder: '搜索项目', emptySearch: '没有匹配的项目。',

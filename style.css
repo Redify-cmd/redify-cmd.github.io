@@ -232,41 +232,113 @@ a {
   display: block;
 }
 
-/* Language switch: EN · ไทย · 中文 */
+/* Language dropdown */
 .lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 2px;
   margin-left: auto;
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
 }
 
-.lang-switch button {
-  padding: 4px 7px;
-  border: 0;
+.lang-dd {
+  position: relative;
+  display: inline-block;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
 }
 
-.lang-switch button:hover {
+.lang-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.lang-caret {
+  transition: transform .18s ease-out;
+}
+
+.lang-dd.open .lang-caret {
+  transform: rotate(180deg);
+}
+
+.lang-btn:hover {
   background: var(--surface);
 }
 
-.lang-switch button[aria-pressed=true] {
-  background: var(--orange);
+.lang-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 120px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity .16s ease-out, transform .16s ease-out, visibility 0s .16s;
+}
+
+.lang-dd.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity .16s ease-out, transform .16s ease-out, visibility 0s;
+}
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
   color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+
+.lang-menu button:hover,
+.lang-menu button:focus-visible {
+  background: var(--surface);
+}
+
+.lang-menu button[aria-selected=true] {
   font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--orange);
 }
 
 .lang-side {
-  justify-content: center;
   margin: 16px 0 0;
+  text-align: center;
+}
+
+.lang-side .lang-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: auto;
+  text-align: left;
 }
 
 .top small,
@@ -335,19 +407,7 @@ footer {
   letter-spacing: .06em;
 }
 
-.contact {
-  margin-bottom: 5px;
-  padding: 9px 20px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Black buttons: orange edge on hover */
-.contact:hover,
+/* Black button: orange edge on hover */
 .small-contact:hover {
   box-shadow: 0 0 0 3px var(--orange);
 }
@@ -415,7 +475,7 @@ footer {
   color: var(--ink);
 }
 
-.tab[aria-selected=true]::after {
+.tab::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -424,6 +484,14 @@ footer {
   height: 3px;
   border-radius: 4px;
   background: var(--orange);
+  opacity: 0;
+  transform: scaleX(.3);
+  transition: transform .22s ease-out, opacity .22s ease-out;
+}
+
+.tab[aria-selected=true]::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .tab:hover {
@@ -895,20 +963,6 @@ a.channel:hover strong {
     font-size: 10px;
   }
 
-  .profile-head {
-    align-items: flex-start;
-  }
-
-  .profile-head .contact {
-    margin-top: 48px;
-    margin-bottom: 0;
-  }
-}
-
-@media (min-width: 481px) and (max-width: 700px) {
-  .profile-head .contact {
-    margin-top: 56px;
-  }
 }
 
 /* Small phones (480px and below) */
@@ -961,5 +1015,106 @@ a.channel:hover strong {
 
   .pin {
     margin-left: 46px;
+  }
+}
+
+/* =========================================================
+   Motion (only opacity and transform; all switched off below
+   for visitors who prefer reduced motion)
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+.tab,
+.side-nav button,
+.bottom-nav button,
+.resume,
+.small-contact,
+.actions a,
+.tag,
+.channel,
+.copy-btn,
+.post,
+.lang-btn {
+  transition: background-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out, transform .15s ease-out, border-color .15s ease-out;
+}
+
+.tab:active,
+.side-nav button:active,
+.bottom-nav button:active,
+.small-contact:active,
+.copy-btn:active,
+.lang-btn:active {
+  transform: scale(.98);
+}
+
+@media (hover: hover) {
+  .tag:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* A tab page slides up and fades in when it is opened */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel-in {
+  animation: panel-in .22s ease-out both;
+}
+
+/* Language change: the page content fades back in */
+@keyframes lang-in {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+.lang-in {
+  animation: lang-in .22s ease-out both;
+}
+
+/* Images fade in once they have loaded (the boxes keep their size) */
+.banner,
+.avatar,
+.preview img {
+  transition: opacity .3s ease-out;
+}
+
+.banner.is-loading,
+.avatar.is-loading,
+.preview img.is-loading {
+  opacity: 0;
+}
+
+/* Cards fade in as they scroll into view (the class is added by app.js only) */
+.reveal {
+  transition: opacity .35s ease-out, transform .35s ease-out;
+}
+
+.reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal:not(.in) {
+    opacity: 1;
+    transform: none;
   }
 }

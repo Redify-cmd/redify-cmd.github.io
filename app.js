@@ -3,7 +3,13 @@
   'use strict';
 
   var P = window.PORTFOLIO;
-  var LANGS = ['en', 'th', 'zh'];
+  var ALL_LANGS = ['en', 'th', 'zh'];
+  // Languages offered to visitors: set `languages` in content.js (Thai text stays in the file).
+  var LANGS = ALL_LANGS.filter(function (l) { return !P.languages || P.languages.indexOf(l) > -1; });
+  if (!LANGS.length) LANGS = ['en'];
+  var LANG_NAME = { en: 'English', th: '\u0e44\u0e17\u0e22', zh: '\u4e2d\u6587' };
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SMOOTH = REDUCED ? 'auto' : 'smooth';
   var HTML_LANG = { en: 'en', th: 'th', zh: 'zh-CN' };
   var LANG_LABEL = { en: 'EN', th: 'ไทย', zh: '中文' };
   var STORE_KEY = 'portfolio-lang';
@@ -25,7 +31,16 @@
   function store(l) { try { localStorage.setItem(STORE_KEY, l); } catch (e) { /* private mode */ } }
   function valid(l) { return LANGS.indexOf(l) > -1 ? l : ''; }
   var urlLang = valid(new URLSearchParams(location.search).get('lang'));
-  var lang = urlLang || valid(readStored()) || valid(P.defaultLang) || 'en';
+  // Saved choice, then browser language (only a listed one, e.g. zh), then the default (English).
+  function browserLang() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i] || '').toLowerCase().split('-')[0];
+      if (valid(code)) return code;
+    }
+    return '';
+  }
+  var lang = urlLang || valid(readStored()) || browserLang() || valid(P.defaultLang) || LANGS[0];
   if (urlLang) store(urlLang);
 
   // A text field is { en, th, zh }. Empty th/zh falls back to English.
@@ -98,6 +113,42 @@
     return '<a class="channel" href="' + esc(url) + '">' + label + '<span class="ch-value">' + esc(c.value) + '</span></a>';
   }
 
+  // Fade a background image in once it has loaded (nothing happens if it is already cached).
+  function fadeIn(el, url) {
+    var img = new Image();
+    var done = function () { el.classList.remove('is-loading'); };
+    img.onload = done;
+    img.onerror = done;
+    img.src = url;
+    if (!img.complete) {
+      el.classList.add('is-loading');
+      setTimeout(done, 4000);
+    }
+  }
+
+  // Cards below the fold fade in one by one. Without JS or IntersectionObserver they are simply visible.
+  function setupReveal() {
+    if (REDUCED || !('IntersectionObserver' in window)) return;
+    var items = $all('.post, .side-card');
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.style.transitionDelay = Math.min(n++, 4) * 70 + 'ms';
+        el.classList.add('in');
+        setTimeout(function () { el.style.transitionDelay = ''; el.classList.remove('reveal', 'in'); }, 900);
+      });
+    }, { threshold: 0.05 });
+    items.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    // Safety: never leave anything hidden
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('in'); });
+      io.disconnect();
+    }, 2500);
+  }
+
   // ---------- Draw the whole page in the current language ----------
   var currentTab = 'projects';
 
@@ -122,10 +173,14 @@
     if (!hasProjects && currentTab === 'projects') currentTab = 'skills';
 
     // Language switches
-    fill('[data-lang-switch]', LANGS.map(function (l) {
-      return '<button type="button" data-lang="' + l + '" lang="' + HTML_LANG[l] + '" aria-pressed="' + (l === lang) + '">' +
-        LANG_LABEL[l] + '</button>';
-    }).join('<span aria-hidden="true">·</span>'));
+    fill('[data-lang-switch]', '<div class="lang-dd">' +
+      '<button type="button" class="lang-btn" data-lang-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Language: ' + esc(LANG_NAME[lang]) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>' +
+      '<span lang="' + HTML_LANG[lang] + '">' + esc(LANG_LABEL[lang]) + '</span>' +
+      '<svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<div class="lang-menu" role="listbox" aria-label="Language">' + LANGS.map(function (l) {
+        return '<button type="button" role="option" data-lang="' + l + '" lang="' + HTML_LANG[l] + '" aria-selected="' + (l === lang) + '" tabindex="-1">' + esc(LANG_NAME[l]) + '</button>';
+      }).join('') + '</div></div>');
 
     // Menus (left and bottom share the same icons)
     var navHtml = NAV.filter(function (id) { return hasProjects || id !== 'projects'; }).map(function (id) {
@@ -152,12 +207,14 @@
     if (P.banner) {
       banner.style.backgroundImage = cssUrl(P.banner);
       banner.classList.add('has-image');
+      fadeIn(banner, P.banner);
     }
     var avatar = $('#avatar');
     avatar.setAttribute('aria-label', name);
     if (P.avatar) {
       avatar.style.backgroundImage = cssUrl(P.avatar);
       avatar.textContent = '';
+      fadeIn(avatar, P.avatar);
     } else {
       avatar.textContent = ui('avatarPlaceholder');
     }
@@ -231,6 +288,15 @@
         '</div></div></article>';
     }).join('');
 
+    $all('.preview img').forEach(function (img) {
+      if (img.complete) return;
+      img.classList.add('is-loading');
+      var done = function () { img.classList.remove('is-loading'); };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+      setTimeout(done, 4000);
+    });
+
     // Other tab pages
     function intro(v) { return filled(v) ? '<p>' + esc(t(v)) + '</p>' : ''; }
     $('#skills').innerHTML = '<h2>' + esc(ui('skills')) + '</h2>' + intro(P.skillsIntro) +
@@ -260,7 +326,14 @@
       var selected = tab.dataset.tab === name;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      document.getElementById(tab.dataset.tab).hidden = !selected;
+      var panel = document.getElementById(tab.dataset.tab);
+      var wasHidden = panel.hidden;
+      panel.hidden = !selected;
+      if (selected && wasHidden && !REDUCED) {
+        panel.classList.remove('panel-in');
+        void panel.offsetWidth;
+        panel.classList.add('panel-in');
+      }
       if (selected && focus) tab.focus();
     });
     // Highlight the matching menu item (left menu and phone bottom bar)
@@ -271,7 +344,7 @@
   }
   function showTab(name) {
     selectTab(name);
-    $('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('.tabs').scrollIntoView({ behavior: SMOOTH, block: 'start' });
   }
 
   var search = $('#project-search');
@@ -320,17 +393,56 @@
       history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
     }
     render();
+    var page = $('.page');
+    if (!REDUCED && page) {
+      page.classList.remove('lang-in');
+      void page.offsetWidth;
+      page.classList.add('lang-in');
+    }
+  }
+
+  // Language dropdown
+  function closeMenus(except) {
+    $all('.lang-dd.open').forEach(function (dd) {
+      if (dd === except) return;
+      dd.classList.remove('open');
+      dd.querySelector('[data-lang-toggle]').setAttribute('aria-expanded', 'false');
+      dd.querySelectorAll('[data-lang]').forEach(function (o) { o.tabIndex = -1; });
+    });
+  }
+  function toggleMenu(dd) {
+    var open = !dd.classList.contains('open');
+    closeMenus(open ? dd : null);
+    dd.classList.toggle('open', open);
+    dd.querySelector('[data-lang-toggle]').setAttribute('aria-expanded', String(open));
+    var opts = dd.querySelectorAll('[data-lang]');
+    for (var i = 0; i < opts.length; i++) opts[i].tabIndex = open ? 0 : -1;
+    if (open) { var cur = dd.querySelector('[aria-selected=true]') || opts[0]; if (cur) cur.focus(); }
   }
 
   // One click handler for everything, so buttons keep working after the language changes.
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-lang],[data-open],[data-nav],[data-home],[data-tab],[data-copy]');
+    if (!e.target.closest('.lang-dd')) closeMenus(null);
+    var el = e.target.closest('[data-lang-toggle],[data-lang],[data-open],[data-nav],[data-home],[data-tab],[data-copy]');
     if (!el) return;
-    if (el.dataset.lang) { setLang(el.dataset.lang); return; }
+    if (el.hasAttribute('data-lang-toggle')) { toggleMenu(el.closest('.lang-dd')); return; }
+    if (el.dataset.lang) {
+      var idx = $all('[data-lang-toggle]').indexOf(el.closest('.lang-dd').querySelector('[data-lang-toggle]'));
+      closeMenus(null);
+      setLang(el.dataset.lang);
+      var back = $all('[data-lang-toggle]')[idx];
+      if (back) back.focus();
+      return;
+    }
     if (el.dataset.open) { e.preventDefault(); showTab(el.dataset.open); return; }
     if (el.dataset.nav) { showTab(el.dataset.nav); return; }
-    if (el.hasAttribute('data-home')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    if (el.dataset.tab) { selectTab(el.dataset.tab); return; }
+    if (el.hasAttribute('data-home')) { window.scrollTo({ top: 0, behavior: SMOOTH }); return; }
+    if (el.dataset.tab) {
+      selectTab(el.dataset.tab);
+      // On a phone the new page can be shorter: bring its top back into view.
+      if ($('.tabs').getBoundingClientRect().top < 0) $('.tabs').scrollIntoView({ behavior: SMOOTH, block: 'start' });
+      return;
+    }
     if (el.hasAttribute('data-copy')) {
       copyText(el.dataset.copy).then(function () {
         $all('[data-copy]').forEach(function (b) { b.textContent = ui('copied'); b.classList.add('is-copied'); });
@@ -342,6 +454,22 @@
     }
   });
   document.addEventListener('keydown', function (e) {
+    var dd = e.target.closest && e.target.closest('.lang-dd');
+    if (dd) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) {
+        e.preventDefault();
+        closeMenus(null);
+        dd.querySelector('[data-lang-toggle]').focus();
+        return;
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest('.lang-menu')) {
+        e.preventDefault();
+        var opts = Array.prototype.slice.call(dd.querySelectorAll('[data-lang]'));
+        var k = opts.indexOf(e.target);
+        opts[(k + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
+        return;
+      }
+    }
     var tab = e.target.closest && e.target.closest('[role=tab]');
     if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
     e.preventDefault();
@@ -352,4 +480,7 @@
   });
 
   render();
+  setupReveal();
+  // Leaving the dropdown with Tab closes it
+  document.addEventListener('focusin', function (e) { if (!e.target.closest('.lang-dd')) closeMenus(null); });
 })();
