@@ -117,7 +117,7 @@ window.PORTFOLIO = {
       title: { en: 'CCT Mate: campus life guide for international students', th: 'CCT Mate คู่มือชีวิตในรั้วมหาวิทยาลัยสำหรับนักศึกษาต่างชาติ', zh: 'CCT Mate：国际学生校园生活助手小程序' },
       text: {
         en: 'A WeChat Mini Program that helps international students who cannot read Chinese with daily campus life: step-by-step photo guides (canteen and Alipay, food delivery, parcels, DiDi, laundry, bank account, health insurance), a campus map with 36 places, Chinese phrases with pinyin, and emergency numbers. Works in 6 languages. Built with WeChat Mini Program (WXML, WXSS, JavaScript), WeChat DevTools, Git/GitHub and Claude. I am the project lead and developer in a team of 3.',
-        th: 'มินิโปรแกรมบน WeChat ที่ช่วยให้นักศึกษาต่างชาติที่อ่านภาษาจีนไม่ออกใช้ชีวิตในมหาวิทยาลัยได้สะดวกขึ้น มีคู่มือแบบภาพทีละขั้นตอน (สั่งอาหารโรงอาหารและจ่ายผ่าน Alipay, สั่งอาหารเดลิเวอรี, รับพัสดุ, เรียก DiDi, ซักผ้า, เปิดบัญชีธนาคาร, ประกันสุขภาพ) แผนที่มหาวิทยาลัย 36 จุด วลีภาษาจีนพร้อมพินอิน และเบอร์ฉุกเฉิน รองรับ 6 ภาษา สร้างด้วย WeChat Mini Program (WXML, WXSS, JavaScript), WeChat DevTools, Git/GitHub และ Claude รับบทหัวหน้าโปรเจกต์และนักพัฒนาในทีม 3 คน',
+        th: 'มินิโปรแกรมบน WeChat ที่ช่วยให้นักศึกษาต่างชาติที่อ่านภาษาจีนไม่ออกใช้ชีวิตในมหาวิทยาลัยได้สะดวกขึ้น\nมีคู่มือแบบภาพทีละขั้นตอน เช่น สั่งอาหารโรงอาหารและจ่ายผ่าน Alipay, สั่งอาหารเดลิเวอรี, รับพัสดุ, เรียก DiDi, ซักผ้า, เปิดบัญชีธนาคาร และประกันสุขภาพ\nมีแผนที่มหาวิทยาลัย 36 จุด วลีภาษาจีนพร้อมพินอิน และเบอร์ฉุกเฉิน รองรับ 6 ภาษา\nสร้างด้วย WeChat Mini Program (WXML, WXSS, JavaScript), WeChat DevTools, Git/GitHub และ Claude รับบทหัวหน้าโปรเจกต์และนักพัฒนาในทีม 3 คน',
         zh: '微信小程序，帮助看不懂中文的国际学生解决校园日常生活问题：图文分步指南（食堂点餐与支付宝付款、外卖、取快递、滴滴打车、洗衣、开银行账户、医疗保险）、含 36 个地点的校园地图、带拼音的中文常用语和紧急电话。支持 6 种语言。使用微信小程序（WXML、WXSS、JavaScript）、微信开发者工具、Git/GitHub 和 Claude 开发。我是 3 人团队的项目负责人兼开发者。',
       },
       date: { en: 'In development · private repo', th: 'อยู่ระหว่างพัฒนา · โค้ดไม่เปิดสาธารณะ', zh: '开发中 · 代码未公开' },
@@ -126,6 +126,20 @@ window.PORTFOLIO = {
       demo: '',                         // Link to try it ('' = hide the Demo link)
       code: '',                         // Private repo, so no link ('' = hide the Code link)
       details: '',                      // Link to more details ('' = hide the Details link)
+    },
+    {
+      title: { en: 'Hanzi lookup: Chinese character dictionary', th: 'Hanzi lookup เว็บค้นวิธีเขียนตัวอักษรจีน', zh: 'Hanzi lookup：汉字查询网站' },
+      text: {
+        en: 'A website for looking up how to write Chinese characters: type pinyin (even whole sentences), then see stroke-order animation and writing practice, readings, meanings and example sentences. The interface is in Thai, English, Russian and French. A static site with no server and no framework, built by me.',
+        th: 'เว็บค้นวิธีเขียนตัวอักษรจีน พิมพ์พินอินแล้วดูลำดับขีดแบบเคลื่อนไหวและฝึกเขียนได้\nมีคำอ่าน ความหมาย และประโยคตัวอย่าง\nหน้าเว็บมี 4 ภาษา คือ ไทย อังกฤษ รัสเซีย ฝรั่งเศส สร้างเองทั้งหมด ไม่ใช้เซิร์ฟเวอร์และเฟรมเวิร์ก',
+        zh: '汉字书写查询网站：输入拼音（也可输入整句），即可查看笔顺动画、书写练习、读音、释义和例句。界面支持泰语、英语、俄语和法语。纯静态网站，无服务器、无框架，由我独立开发。',
+      },
+      date: { en: 'Live · open source', th: 'เปิดใช้งานแล้ว · โค้ดเปิดสาธารณะ', zh: '已上线 · 代码公开' },
+      image: 'images/hanzi-lookup-1.png',
+      pinned: false,
+      demo: 'https://chittapon4work.github.io/hanzi-lookup/',
+      code: 'https://github.com/chittapon4work/hanzi-lookup',
+      details: '',
     },
     {
       title: { en: '', th: '', zh: '' },  // Empty template: copy this block to add another project

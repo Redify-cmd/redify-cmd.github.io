@@ -488,6 +488,7 @@ footer {
 }
 
 .copy p {
+  white-space: pre-line; /* a new line in the text starts a new line on the page */
   margin: 4px 0 0;
 }
 
