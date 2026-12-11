@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page text lives in content.js (3 languages), colours in style.css.
+       Elements with data-ui="..." get their words from the "ui" list in content.js. -->
+  <div class="shell">
+
+    <!-- ===== LEFT MENU (desktop) ===== -->
+    <aside class="left-column">
+      <div class="left-sticky">
+        <a class="logo" id="logo" href="#profile"></a>
+        <nav class="side-nav" id="side-nav" aria-label="Main navigation"></nav>
+        <a class="resume" id="resume" href="#" data-ui="resume"></a>
+        <!-- Language switch (wide desktop) -->
+        <div class="lang-switch lang-side" data-lang-switch role="group" aria-label="Language"></div>
+      </div>
+    </aside>
+
+    <!-- ===== CENTRE COLUMN ===== -->
+    <main class="page">
+      <div class="top">
+        <a class="back" href="#profile" aria-label="Back to profile">&#8592;</a>
+        <div class="top-title"><strong data-name></strong><small data-ui="subtitle"></small></div>
+        <!-- Language switch (all screen sizes) -->
+        <div class="lang-switch" data-lang-switch role="group" aria-label="Language"></div>
+      </div>
+
+      <!-- Profile: banner, avatar, name, bio, counts -->
+      <header id="profile">
+        <div class="banner" id="banner"></div>
+        <div class="profile">
+          <div class="profile-head">
+            <div class="avatar" id="avatar"></div>
+            <button class="contact" type="button" data-open="contact" data-ui="contactButton"></button>
+          </div>
+          <div class="identity">
+            <h1 data-name></h1>
+            <div class="handle" data-handle></div>
+          </div>
+          <p class="bio" id="bio"></p>
+          <div class="meta" id="meta"></div>
+          <div class="counts" id="counts"></div>
+        </div>
+      </header>
+
+      <!-- Phone only: cards moved here from the right panel -->
+      <div class="mobile-cards">
+        <section class="side-card" data-open-to></section>
+        <section class="side-card" data-top-skills></section>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Portfolio sections">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="projects" id="tab-projects" data-tab="projects" data-ui="projects"></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="skills" id="tab-skills" data-tab="skills" data-ui="skills" tabindex="-1"></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="experience" id="tab-experience" data-tab="experience" data-ui="experience" tabindex="-1"></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="contact" id="tab-contact" data-tab="contact" data-ui="contact" tabindex="-1"></button>
+      </nav>
+
+      <!-- Tab pages (filled from content.js) -->
+      <section id="projects" role="tabpanel" aria-labelledby="tab-projects">
+        <div id="project-list"></div>
+        <p class="empty-search" data-ui="emptySearch" hidden></p>
+      </section>
+      <section id="skills" class="placeholder-panel" role="tabpanel" aria-labelledby="tab-skills" hidden></section>
+      <section id="experience" class="placeholder-panel" role="tabpanel" aria-labelledby="tab-experience" hidden></section>
+      <section id="contact" class="placeholder-panel" role="tabpanel" aria-labelledby="tab-contact" hidden></section>
+
+      <footer data-ui="footer"></footer>
+    </main>
+
+    <!-- ===== RIGHT PANEL (wide desktop) ===== -->
+    <aside class="right-column">
+      <div class="right-sticky">
+        <label class="search-label" for="project-search" data-ui="searchPlaceholder"></label>
+        <input id="project-search" type="search" autocomplete="off">
+        <section class="side-card" data-open-to></section>
+        <section class="side-card updates" id="updates"></section>
+        <section class="side-card" data-top-skills></section>
+        <section class="side-card find" id="find"></section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== BOTTOM MENU BAR (phone) ===== -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation"></nav>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

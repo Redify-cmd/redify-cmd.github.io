@@ -1,0 +1,964 @@
+/* =========================================================
+   CHANGE COLOURS HERE
+   Colours, corner roundness (radius) and column widths.
+   Change a value here and it updates everywhere.
+   ========================================================= */
+:root {
+  color-scheme: light;
+
+  /* The 5 brand colours */
+  --orange: #FF6A00;         /* main accent: active tab bar, active menu, selected language, pin, icons, resume button */
+  --amber: #FFAA00;          /* second accent: cover gradient, skill tag tint */
+  --ink: #000000;            /* main text, Contact buttons, logo square */
+  --muted: #5E5E5E;          /* grey secondary text (dates, notes, footer) */
+  --paper: #FFFFFF;          /* centre column, cards, buttons on white */
+
+  /* Shades and tints made from the 5 colours */
+  --link: #B34A00;           /* dark orange (orange 70% + black) for small link text, passes AA on white */
+  --focus: #B34A00;          /* keyboard focus outline (dark orange, easy to see) */
+  --page-bg: #FFF8F2;        /* behind the whole page (very light orange) */
+  --card-bg: #FFFFFF;        /* side cards */
+  --surface: #FFF3EB;        /* hover background (light orange) */
+  --nav-hover: #FFF3EB;      /* menu hover (light orange) */
+  --nav-active: #FFE1CC;     /* selected menu item background (orange tint) */
+  --line: #E7E7E7;           /* thin lines and borders (light grey) */
+  --tag-bg: #FFF0D1;         /* #skill tags (light amber) */
+  --logo-bg: #000000;        /* "YN" logo square (letters are orange) */
+
+  /* Placeholder box colours */
+  --banner-bg: linear-gradient(110deg, #FFB480, #FFD480);  /* cover: soft orange to amber */
+  --banner-text: #000000;
+  --avatar-bg: #DFDFDF;      /* light grey */
+  --avatar-text: #5E5E5E;
+  --mini-avatar-bg: #DFDFDF;
+  --preview-bg: #F5F5F5;     /* project picture box (very light grey) */
+  --preview-border: #E7E7E7;
+  --preview-text: #5E5E5E;
+
+  /* Corner roundness */
+  --radius-card: 18px;       /* side cards */
+  --radius-image: 12px;      /* project pictures */
+  --radius-nav: 14px;        /* menu items and logo */
+  --radius-pill: 999px;      /* round buttons */
+
+  /* Column widths (desktop) */
+  --left-width: 240px;       /* left menu */
+  --centre-width: 600px;     /* profile column */
+  --right-width: 320px;      /* right panel */
+  --column-gap: 16px;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  /* System fonts only (no downloads). Thai and Chinese use the fonts already on the device. */
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", "Leelawadee UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Thai has marks above and below letters: give lines a little more room */
+:lang(th) body,
+body:lang(th) {
+  line-height: 1.6;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Links: black text with an orange underline */
+a {
+  color: var(--ink);
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   Layout (3 columns)
+   ========================================================= */
+.shell {
+  display: grid;
+  grid-template-columns: var(--left-width) minmax(0, var(--centre-width)) var(--right-width);
+  gap: var(--column-gap);
+  max-width: calc(var(--left-width) + var(--centre-width) + var(--right-width) + 2 * var(--column-gap));
+  margin: 0 auto;
+  align-items: start;
+}
+
+.page {
+  width: 100%;
+  max-width: 602px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  border-inline: 1px solid var(--line);
+}
+
+.left-sticky,
+.right-sticky {
+  position: sticky;
+  top: 0;
+  padding: 24px 0;
+}
+
+/* Left menu */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 16px 12px;
+  border-radius: var(--radius-nav);
+  background: var(--logo-bg);
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.side-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.side-nav button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-nav);
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.side-nav button:hover,
+.bottom-nav button:hover {
+  background: var(--nav-hover);
+}
+
+/* Selected menu item: orange tint + orange icon */
+.side-nav button[aria-current],
+.bottom-nav button[aria-current] {
+  background: var(--nav-active);
+}
+
+.side-nav button[aria-current] svg,
+.bottom-nav button[aria-current] svg {
+  color: var(--orange);
+}
+
+.side-nav svg,
+.bottom-nav svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.resume {
+  display: block;
+  margin-top: 18px;
+  padding: 13px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--orange);
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.resume:hover {
+  background: var(--paper);
+}
+
+/* Top bar of the centre column */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 12px 24px;
+}
+
+.back {
+  font-size: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top-title {
+  min-width: 0;
+}
+
+.top strong {
+  display: block;
+  font-size: 16px;
+}
+
+.top strong,
+.top small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.top small {
+  display: block;
+}
+
+/* Language switch: EN · ไทย · 中文 */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lang-switch button {
+  padding: 4px 7px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  background: var(--surface);
+}
+
+.lang-switch button[aria-pressed=true] {
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lang-side {
+  justify-content: center;
+  margin: 16px 0 0;
+}
+
+.top small,
+.subtle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  padding: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================================
+   Profile (banner, avatar, name, bio, tabs)
+   ========================================================= */
+.banner {
+  position: relative;
+  height: 164px;
+  overflow: hidden;
+  background: var(--banner-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.banner::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  color: var(--banner-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.banner.has-image::after {
+  content: none;
+}
+
+.profile {
+  padding: 0 24px 20px;
+}
+
+.profile-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -48px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border: 5px solid var(--paper);
+  border-radius: 50%;
+  background: var(--avatar-bg) center / cover no-repeat;
+  color: var(--avatar-text);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.contact {
+  margin-bottom: 5px;
+  padding: 9px 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Black buttons: orange edge on hover */
+.contact:hover,
+.small-contact:hover {
+  box-shadow: 0 0 0 3px var(--orange);
+}
+
+.identity {
+  margin-top: 12px;
+}
+
+.identity h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.handle {
+  color: var(--muted);
+}
+
+.bio {
+  margin: 14px 0 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.meta span {
+  white-space: nowrap;
+}
+
+.counts {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.counts strong {
+  color: var(--ink);
+}
+
+/* Tabs: Projects | Skills | Experience | Contact */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  padding: 16px 3px;
+  border: 0;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected=true] {
+  color: var(--ink);
+}
+
+.tab[aria-selected=true]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24%;
+  right: 24%;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--orange);
+}
+
+.tab:hover {
+  background: var(--surface);
+}
+
+/* =========================================================
+   Posts (project cards) and tab pages
+   ========================================================= */
+.post {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pin {
+  margin: 0 0 10px 48px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pin-mark {
+  color: var(--orange);
+}
+
+.post-body {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+}
+
+.mini-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mini-avatar-bg) center / cover no-repeat;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  font-size: 14px;
+}
+
+.byline strong {
+  color: var(--ink);
+}
+
+.byline span {
+  color: var(--muted);
+}
+
+.copy {
+  margin: 8px 0 14px;
+}
+
+.copy strong {
+  display: block;
+  font-size: 16px;
+}
+
+.copy p {
+  margin: 4px 0 0;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.9;
+  overflow: hidden;
+  border: 1px solid var(--preview-border);
+  border-radius: var(--radius-image);
+  background: var(--preview-bg);
+  color: var(--preview-text);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.actions {
+  display: flex;
+  gap: 28px;
+  margin-top: 14px;
+}
+
+.actions a {
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.actions a:hover {
+  text-decoration: underline;
+}
+
+.empty-search {
+  padding: 20px 24px;
+  color: var(--muted);
+}
+
+/* Skills, Experience and Contact tab pages */
+.placeholder-panel {
+  min-height: 260px;
+  padding: 32px 24px;
+}
+
+.placeholder-panel h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.placeholder-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  margin: 12px 6px 0 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.entry {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.entry strong {
+  display: block;
+  font-size: 16px;
+}
+
+.entry small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.placeholder-panel .entry p {
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* Contact channels (used in the Contact tab and the "Find me on" card) */
+.contact-list {
+  margin-top: 12px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--link);
+  text-decoration: none;
+}
+
+a.channel:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+
+.channel:last-child {
+  border-bottom: 0;
+}
+
+.ch-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--orange);
+}
+
+.ch-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.channel strong {
+  flex: none;
+}
+
+.ch-value {
+  min-width: 0;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  text-align: right;
+}
+
+.copy-btn {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--surface);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--orange);
+  background: var(--surface);
+  color: var(--link);
+}
+
+.wechat-qr {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.wechat-qr img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-image);
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.wechat-qr figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================================
+   Side cards (right panel and phone cards)
+   ========================================================= */
+.right-sticky {
+  display: grid;
+  gap: 16px;
+}
+
+.search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+#project-search {
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.side-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+
+.side-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.side-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.small-contact {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.updates div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.updates div:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+
+.updates strong,
+.updates small {
+  display: block;
+  font-size: 13px;
+}
+
+.updates small {
+  color: var(--muted);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags span {
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.find .channel {
+  gap: 8px;
+  padding: 7px 0;
+  border: 0;
+  font-size: 13px;
+}
+
+.find .ch-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.find .ch-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Hidden on desktop, shown on phone */
+.mobile-cards,
+.bottom-nav {
+  display: none;
+}
+
+/* =========================================================
+   Tablet (1000-1199px): no right panel, icon-only left menu
+   ========================================================= */
+@media (max-width: 1199px) {
+  .shell {
+    grid-template-columns: 72px minmax(0, var(--centre-width));
+    max-width: calc(72px + var(--centre-width) + var(--column-gap));
+  }
+
+  .right-column {
+    display: none;
+  }
+
+  .side-nav button span {
+    display: none;
+  }
+
+  .side-nav button {
+    justify-content: center;
+  }
+
+  .resume {
+    width: 48px;
+    height: 48px;
+    margin-left: 12px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .resume::after {
+    content: '↓';
+    font-size: 24px;
+    line-height: 48px;
+  }
+
+  .logo {
+    margin-left: 12px;
+  }
+
+  /* Narrow left menu: the switch in the top bar is enough */
+  .lang-side {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Phone (700px and below): one column + bottom menu bar
+   ========================================================= */
+@media (max-width: 700px) {
+  .shell {
+    display: block;
+  }
+
+  .left-column,
+  .right-column {
+    display: none;
+  }
+
+  .page {
+    padding-bottom: 80px;   /* keeps the last card above the bottom bar */
+  }
+
+  .mobile-cards {
+    display: grid;
+    gap: 12px;
+    padding: 0 16px 20px;
+  }
+
+  .mobile-cards .side-card {
+    padding: 16px;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .bottom-nav button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-width: 56px;
+    padding: 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .bottom-nav button span {
+    font-size: 10px;
+  }
+
+  .profile-head {
+    align-items: flex-start;
+  }
+
+  .profile-head .contact {
+    margin-top: 48px;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 700px) {
+  .profile-head .contact {
+    margin-top: 56px;
+  }
+}
+
+/* Small phones (480px and below) */
+@media (max-width: 480px) {
+  body {
+    background: var(--paper);
+  }
+
+  .page {
+    border: 0;
+  }
+
+  .top {
+    height: 58px;
+    padding-inline: 16px;
+  }
+
+  .banner {
+    height: 130px;
+  }
+
+  .profile {
+    padding-inline: 16px;
+  }
+
+  .profile-head {
+    margin-top: -40px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+  }
+
+  .post {
+    padding: 18px 16px;
+  }
+
+  .tabs .tab {
+    font-size: 13px;
+  }
+
+  .meta {
+    gap: 5px 12px;
+  }
+
+  .post-body {
+    gap: 10px;
+  }
+
+  .pin {
+    margin-left: 46px;
+  }
+}
