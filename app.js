@@ -165,6 +165,13 @@
     footer.hidden = !footer.textContent;
 
     // Projects: with none filled in, hide the Projects tab, menu items and search box.
+    // Activities (Experience tab), newest first. Empty-title entries are hidden.
+    var activities = (P.activities || []).filter(function (x) { return x && filled(x.title); })
+      .map(function (x, i) { return { x: x, i: i }; })
+      .sort(function (p, q) { return activitySortKey(q.x).localeCompare(activitySortKey(p.x)) || p.i - q.i; })
+      .map(function (p) { return p.x; });
+    function activitySortKey(x) { return String(x.sortDate || ''); }
+
     var projects = realProjects();
     var hasProjects = projects.length > 0;
     $('#tab-projects').hidden = !hasProjects;
@@ -235,9 +242,11 @@
     // Counts are worked out automatically
     var countsText = hasProjects ? ui('counts') : ui('countsSkillsOnly');
     if (lang === 'en' && projects.length === 1) countsText = countsText.replace('Projects', 'Project');
+    if (activities.length) countsText += ' \u00b7 ' + (activities.length === 1 && lang === 'en' ? ui('countsAOne') : ui('countsA'));
     $('#counts').innerHTML = esc(countsText)
       .replace('{p}', '<strong>' + projects.length + '</strong>')
-      .replace('{s}', '<strong>' + P.skills.length + '</strong>');
+      .replace('{s}', '<strong>' + P.skills.length + '</strong>')
+      .replace('{a}', '<strong>' + activities.length + '</strong>');
 
     // Status card (right panel + phone copy)
     var showStatus = !P.openTo || P.openTo.show !== false;
@@ -299,14 +308,41 @@
 
     // Other tab pages
     function intro(v) { return filled(v) ? '<p>' + esc(t(v)) + '</p>' : ''; }
+    function gallery(list) {
+      var imgs = (list || []).filter(function (src) { return String(src || '').trim(); }).slice(0, 4);
+      if (!imgs.length) return '';
+      return '<div class="gallery g' + imgs.length + '">' + imgs.map(function (src) {
+        return '<img src="' + esc(src) + '" alt="" loading="lazy" data-zoom>';
+      }).join('') + '</div>';
+    }
+    function activityCard(act) {
+      var title = t(act.title);
+      var meta = [act.date, act.place, act.role].filter(filled).map(function (v) { return esc(t(v)); }).join(' &middot; ');
+      var tags = (act.tags || []).filter(filled).map(function (g) { return '<span class="tag">' + esc(t(g)) + '</span>'; }).join('');
+      var links = (act.links || []).filter(function (l) { return l && l.url && filled(l.label); }).map(function (l) {
+        return actionLink(l.url, esc(t(l.label)) + ' &#8599;');
+      }).join('');
+      var miniAvatar = P.avatar ? ' style="background-image:' + esc(cssUrl(P.avatar)) + '"' : '';
+      return '<article class="post activity">' +
+        '<div class="post-body"><div class="mini-avatar" aria-hidden="true"' + miniAvatar + '></div><div>' +
+        '<div class="byline"><strong>' + esc(name) + '</strong><span>' + esc(P.handle) + '</span></div>' +
+        (meta ? '<div class="activity-meta">' + meta + '</div>' : '') +
+        '<div class="copy"><strong>' + esc(title) + '</strong>' + (filled(act.text) ? '<p>' + esc(t(act.text)) + '</p>' : '') + '</div>' +
+        gallery(act.images) +
+        (tags ? '<div class="activity-tags">' + tags + '</div>' : '') +
+        (links ? '<div class="actions">' + links + '</div>' : '') +
+        '</div></div></article>';
+    }
     $('#skills').innerHTML = '<h2>' + esc(ui('skills')) + '</h2>' + intro(P.skillsIntro) +
       P.skills.map(function (s) { return '<span class="tag">' + esc(t(s)) + '</span>'; }).join('');
 
-    $('#experience').innerHTML = '<h2>' + esc(ui('experience')) + '</h2>' + intro(P.experienceIntro) +
-      P.experience.map(function (e) {
-        var where = [t(e.place), t(e.dates)].filter(function (s) { return String(s).trim(); }).map(esc).join(' &middot; ');
-        return '<div class="entry"><strong>' + esc(t(e.role)) + '</strong><small>' + where + '</small><p>' + esc(t(e.text)) + '</p></div>';
-      }).join('');
+    var edu = (P.experience || []).map(function (e) {
+      var where = [t(e.place), t(e.dates)].filter(function (s) { return String(s).trim(); }).map(esc).join(' &middot; ');
+      return '<div class="entry"><strong>' + esc(t(e.role)) + '</strong><small>' + where + '</small><p>' + esc(t(e.text)) + '</p></div>';
+    }).join('');
+    $('#experience').innerHTML = '<div class="exp-head"><h2>' + esc(ui('experience')) + '</h2>' + intro(P.experienceIntro) +
+      (edu ? '<section class="edu-card"><h3>' + esc(ui('education')) + '</h3>' + edu + '</section>' : '') + '</div>' +
+      (activities.length ? '<div class="activity-list">' + activities.map(activityCard).join('') + '</div>' : '');
 
     var hasWechat = channels().some(function (c) { return c.type === 'wechat'; });
     $('#contact').innerHTML = '<h2>' + esc(ui('contact')) + '</h2>' + intro(P.contactIntro) +
@@ -420,9 +456,30 @@
     if (open) { var cur = dd.querySelector('[aria-selected=true]') || opts[0]; if (cur) cur.focus(); }
   }
 
+  // Tap a picture of an activity to see it larger
+  function zoom(src) {
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<img src="' + esc(src) + '" alt="">';
+    function close() {
+      document.removeEventListener('keydown', onKey, true);
+      box.classList.remove('show');
+      setTimeout(function () { box.remove(); }, REDUCED ? 0 : 200);
+    }
+    function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); close(); } }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(box);
+    void box.offsetWidth;
+    box.classList.add('show');
+  }
+
   // One click handler for everything, so buttons keep working after the language changes.
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.lang-dd')) closeMenus(null);
+    if (e.target.matches && e.target.matches('img[data-zoom]')) { zoom(e.target.currentSrc || e.target.src); return; }
     var el = e.target.closest('[data-lang-toggle],[data-lang],[data-open],[data-nav],[data-home],[data-tab],[data-copy]');
     if (!el) return;
     if (el.hasAttribute('data-lang-toggle')) { toggleMenu(el.closest('.lang-dd')); return; }

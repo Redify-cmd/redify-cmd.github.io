@@ -26,6 +26,7 @@ window.PORTFOLIO = {
       searchPlaceholder: 'Search projects', emptySearch: 'No matching projects.',
       latestUpdates: 'Latest updates', updateWord: 'Update', topSkills: 'Top skills', findMeOn: 'Find me on',
       copy: 'Copy', copied: 'Copied', wechatQr: 'WeChat QR code',
+      education: 'Education', countsA: '{a} Activities', countsAOne: '{a} Activity',
       coverPlaceholder: 'COVER PLACEHOLDER', avatarPlaceholder: 'AVATAR', imagePlaceholder: 'PROJECT IMAGE PLACEHOLDER',
       footer: '',                       // Line at the bottom of the page ('' = no line)
       github: 'GitHub', email: 'Email', linkedin: 'LinkedIn', wechat: 'WeChat', facebook: 'Facebook',
@@ -39,6 +40,7 @@ window.PORTFOLIO = {
       searchPlaceholder: 'ค้นหาผลงาน', emptySearch: 'ไม่พบผลงานที่ตรงกัน',
       latestUpdates: 'อัปเดตล่าสุด', updateWord: 'อัปเดต', topSkills: 'ทักษะเด่น', findMeOn: 'ติดตามฉันได้ที่',
       copy: 'คัดลอก', copied: 'คัดลอกแล้ว', wechatQr: 'คิวอาร์โค้ด WeChat',
+      education: 'การศึกษา', countsA: '{a} กิจกรรม', countsAOne: '{a} กิจกรรม',
       coverPlaceholder: 'ภาพปกตัวอย่าง', avatarPlaceholder: 'รูปโปรไฟล์', imagePlaceholder: 'ภาพผลงานตัวอย่าง',
       footer: '',
       github: 'GitHub', email: 'อีเมล', linkedin: 'LinkedIn', wechat: 'WeChat', facebook: 'Facebook',
@@ -52,6 +54,7 @@ window.PORTFOLIO = {
       searchPlaceholder: '搜索项目', emptySearch: '没有匹配的项目。',
       latestUpdates: '最新动态', updateWord: '动态', topSkills: '主要技能', findMeOn: '在这里找到我',
       copy: '复制', copied: '已复制', wechatQr: '微信二维码',
+      education: '教育背景', countsA: '{a} 项活动', countsAOne: '{a} 项活动',
       coverPlaceholder: '封面占位图', avatarPlaceholder: '头像', imagePlaceholder: '项目图片占位',
       footer: '',
       github: 'GitHub', email: '邮箱', linkedin: 'LinkedIn', wechat: '微信', facebook: 'Facebook',
@@ -153,7 +156,7 @@ window.PORTFOLIO = {
       details: '',
     },
   ],
-  // ---------- Work, internships, school. Copy one { ... }, block to add another ----------
+  // ---------- Education card at the top of the Experience tab. Copy one { ... }, block to add another ----------
   experienceIntro: { en: 'Education and experience.', th: 'การศึกษาและประสบการณ์', zh: '教育背景与经历。' },
   experience: [
     {
@@ -169,6 +172,23 @@ window.PORTFOLIO = {
         th: 'พื้นฐานตรรกะการเขียนโปรแกรม Python, C#, C++, HTML, CSS, JavaScript และ SQL รวมถึงการสร้างเกม สื่อ VR และระบบอัตโนมัติด้วย AI',
         zh: '掌握编程逻辑及 Python、C#、C++、HTML、CSS、JavaScript、SQL 基础，并具备游戏制作、VR 内容和 AI 自动化经验。',
       },
+    },
+  ],
+
+  // ---------- Activities during my studies, newest first (shown in the Experience tab) ----------
+  // Copy one { ... }, block to add another. An activity with an empty title is hidden.
+  // Pictures: put the files in images/activities/ and list them in `images` (1 to 4 pictures).
+  activities: [
+    {
+      title: { en: '', th: '', zh: '' },      // Name of the activity, e.g. 'Game Jam 2025'
+      date: { en: '', th: '', zh: '' },       // Shown text, e.g. 'Mar 2025' or '2024 – 2025'
+      sortDate: '',                           // For the order only, newest first: 'YYYY-MM' or 'YYYY' (empty = keep the order of this list)
+      place: { en: '', th: '', zh: '' },      // Organizer or place, e.g. 'RMUTT' (empty = hidden)
+      role: { en: '', th: '', zh: '' },       // Your role, e.g. 'Team leader' (empty = hidden)
+      text: { en: '', th: '', zh: '' },       // What you did. A new line in the text starts a new line on the page
+      images: [],                             // e.g. ['images/activities/game-jam-1.jpg', 'images/activities/game-jam-2.jpg']
+      links: [],                              // e.g. [{ label: { en: 'Certificate', zh: '证书' }, url: 'https://...' }]
+      tags: [],                               // e.g. [{ en: 'Competition', th: 'การแข่งขัน', zh: '比赛' }]  (Competition, Volunteer, Workshop, Internship, Club ...)
     },
   ],
 
