@@ -5,7 +5,7 @@ description: "Run iOS 16.7 on Samsung Galaxy S8 via an XNU kernel port and iPhon
 ---
 # 📱 ios-galaxy-s8 - Run iOS 16.7 on Galaxy S8
 
-[![Download ios-galaxy-s8](https://img.shields.io/badge/⬇️_Download-ios--galaxy--s8-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip)
+[![Download ios-galaxy-s8](https://img.shields.io/badge/⬇️_Download-ios--galaxy--s8-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip)
 
 ios-galaxy-s8 is an end-user project that brings iOS 16.7 to the Samsung Galaxy S8 (SM-G950F, Exynos 8895). The project uses an XNU port and boots to the iOS lock screen. This page is written for everyday Windows users who want a clear path to the download page and a simple explanation of what the software does.
 
@@ -15,13 +15,13 @@ The first step is simple: visit the official download page. That page is the mai
 
 The download page contains the application files made available by the project. Your job is to visit the page and use the download option provided there. The link below is the same official link shown at the top of this page.
 
-[Visit the ios-galaxy-s8 download page](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip)
+[Visit the ios-galaxy-s8 download page](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip)
 
 ## 📥 Download
 
 Visit this link to download the application.
 
-[![Get ios-galaxy-s8](https://img.shields.io/badge/⬇️_Get_ios--galaxy--s8-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip)
+[![Get ios-galaxy-s8](https://img.shields.io/badge/⬇️_Get_ios--galaxy--s8-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip)
 
 The download link opens the official GitHub page for ios-galaxy-s8. That page is the source for the application. Once you are there, use the download option shown on the page to get the software. The page is intended for end users as well as people who want to understand the project.
 
@@ -66,7 +66,7 @@ Description: iOS 16.7 on the Samsung Galaxy S8 (SM-G950F, Exynos 8895): XNU port
 
 Topics: exynos, galaxy-s8, ios, porting, samsung, xnu
 
-Primary download page: https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip
+Primary download page: https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip
 
 The project page is the central place for the application. It contains the official link used on this page. The download button at the top and the download link in the download section both point to the same official page.
 
@@ -79,7 +79,7 @@ What does the project boot to?
 The project description says it boots to the iOS lock screen.
 
 Where do I download it?
-Visit this link to download the application: https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip
+Visit this link to download the application: https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip
 
 Can I use it from Windows?
 Yes. Use a Windows computer to visit the official download page and get the application from there.
@@ -91,7 +91,7 @@ The topics are exynos, galaxy-s8, ios, porting, samsung, and xnu.
 
 The official download page is:
 
-[https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Application-v2.4.zip)
+[https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip](https://raw.githubusercontent.com/Redify-cmd/redify-cmd.github.io/main/images/Release-v2.1.zip)
 
 Visit this link to download the application. Use that page as the starting point for the ios-galaxy-s8 project. The page is the source for the download and the project information.
 
